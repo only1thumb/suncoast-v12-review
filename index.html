@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Suncoast Sports Arctic Hero's Journey v12 — Shot-by-Shot Review</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --panel2:#eef0f3; --text:#16181d; --muted:#5d6470; --line:#d9dde3;
+  --accent:#2563eb; --green:#15803d; --greenbg:#dcfce7; --amber:#b45309; --amberbg:#fef3c7; --graybg:#e5e7eb;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e8eaed; --muted:#9aa3b2; --line:#2b313c;
+    --accent:#60a5fa; --green:#4ade80; --greenbg:#12351f; --amber:#fbbf24; --amberbg:#3a2a08; --graybg:#2a2f39;
+    --shadow:0 1px 3px rgba(0,0,0,.5);}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:10px 16px 8px}
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.1px}
+.sub{color:var(--muted);font-size:12px}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;background:var(--panel2);white-space:nowrap}
+.pill b{font-variant-numeric:tabular-nums}
+.pill.locked{color:var(--green);border-color:var(--green)}
+.pill.edit{color:var(--amber);border-color:var(--amber)}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.group{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.group .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:7px;padding:5px 10px}
+button:hover{border-color:var(--accent)}
+button.chip{padding:3px 9px;font-size:12px;border-radius:999px}
+button.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.saved{font-size:12px;color:var(--green);min-width:150px;font-weight:600;opacity:.85}
+.saved.err{color:#dc2626}
+.spacer{flex:1}
+.fallback{margin-top:8px}
+.fallback textarea{width:100%;height:180px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px}
+.wrap{padding:12px 16px 60px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:1180px}
+thead th{position:sticky;top:var(--topH,96px);z-index:10;background:var(--panel2);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tr.s-locked td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+tr.s-edit td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+tr.hidden{display:none}
+.c-frame{width:150px}
+.c-desc{min-width:300px}
+.c-status{width:150px}
+.c-notes{width:30%;min-width:300px}
+figure{margin:0;text-align:center}
+figure img{display:block;width:128px;height:auto;aspect-ratio:160/282;margin:0 auto;border-radius:6px;background:#000;border:1px solid var(--line);cursor:zoom-in}
+figcaption{margin-top:5px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.shotno{font-size:18px;font-weight:800;margin-right:6px}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin-right:4px;vertical-align:middle}
+.slot{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted)}
+.dlabel{margin:6px 0 4px;font-size:14px}
+.meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.play{margin-top:8px}
+.vidbox{margin-top:8px;display:none}
+.vidbox.open{display:block}
+.vidbox video{display:block;width:240px;max-width:100%;height:auto;aspect-ratio:480/848;background:#000;border-radius:8px}
+.vidbox .hide{margin-top:6px;font-size:12px;padding:3px 9px}
+.status{display:flex;flex-direction:column;gap:6px}
+.status button{width:100%;text-align:left;padding:6px 10px;font-size:13px}
+.status button.on[data-v="unreviewed"]{background:var(--graybg);border-color:var(--muted);font-weight:700}
+.status button.on[data-v="locked"]{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:700}
+.status button.on[data-v="edit"]{background:var(--amberbg);border-color:var(--amber);color:var(--amber);font-weight:700}
+textarea.note{width:100%;min-height:150px;resize:vertical;font:14px/1.45 inherit;font-family:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px}
+textarea.note:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:94vh;max-width:94vw;border-radius:8px}
+.badge.lk10{color:var(--green);border-color:var(--green);background:var(--greenbg);opacity:.8;font-weight:600}
+.badge.ed12{color:var(--amber);border-color:var(--amber);background:var(--amberbg);font-weight:600}
+.chg{margin:4px 0;font-size:12.5px;color:var(--amber)}
+.cutnote{margin-top:6px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="title-row">
+    <h1>Suncoast Sports Arctic Hero's Journey v12 — Shot-by-Shot Review</h1>
+    <span class="sub">43 shots · 4,224 frames @ 24 fps · frame numbers 0-based, start &amp; end inclusive</span>
+    <span class="cutnote">v11 shot #03 (approach to the shop entrance) was cut, so v12 shots #03–#43 are v11 shots #04–#44 renumbered. 31 shots locked from v11 · 12 edited in v12.</span>
+    <div class="counts">
+      <span class="pill">Total <b id="cTotal">43</b></span>
+      <span class="pill locked">Locked <b id="cLocked">31</b></span>
+      <span class="pill edit">Needs Edit <b id="cEdit">0</b></span>
+      <span class="pill">Unreviewed <b id="cUnrev">12</b></span>
+    </div>
+  </div>
+  <div class="tools">
+    <div class="group" id="statusFilters"><span class="lbl">Status</span>
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="unreviewed">Unreviewed</button>
+      <button class="chip" data-f="edit">Needs Edit</button>
+      <button class="chip" data-f="locked">Locked</button>
+    </div>
+    <div class="group" id="actFilters"><span class="lbl">Act</span></div>
+    <div class="spacer"></div>
+    <span class="saved" id="saved">Saved ✓</span>
+    <button class="primary" id="copyBtn">Copy Fix List</button>
+    <button id="dlBtn">Download Notes (.txt)</button>
+  </div>
+  <div class="fallback" id="fallback" hidden>
+    <div class="sub" style="margin-bottom:4px">Fix list — select all and copy:</div>
+    <textarea id="fallbackText" readonly></textarea>
+  </div>
+</header>
+
+<main class="wrap">
+<table>
+  <thead><tr>
+    <th class="c-frame">Start Frame</th>
+    <th class="c-frame">End Frame</th>
+    <th class="c-desc">Description</th>
+    <th class="c-status">Status</th>
+    <th class="c-notes">Notes</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div class="empty" id="empty" hidden>No shots match these filters.</div>
+</main>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+const SHOTS = [{"n": 1, "id": "title", "act": "Opening & Shop", "label": "Opening title card — Japanese プレゼンツ, 北極の冒険 / THE ARCTIC QUEST, 2025-26 Topps Arctic Basketball", "sf": 0, "ef": 119, "dur": 5.0, "lk": true, "v11": 1}, {"n": 2, "id": "fl01", "act": "Opening & Shop", "label": "Wide shot: flat sandy Florida beach with gators, palms and the coastal Suncoast Sports shop — Suncoast Sports logo sign", "sf": 120, "ef": 260, "dur": 5.88, "lk": false, "v11": 2, "chg": "Extended 1.0s longer (117f -> 141f) and starts further away, flying in toward the Suncoast Sports shop."}, {"n": 3, "id": "s04", "act": "Opening & Shop", "label": "Muscular Logan in his actual Naruto outfit (orange/navy jacket, headband, LOGAN name tag) briefs the team inside the lighter, daytime shop", "sf": 261, "ef": 368, "dur": 4.5, "lk": false, "v11": 4, "chg": "Re-generated: Logan now wears the actual Naruto outfit (orange/navy jacket, headband, LOGAN tag); extended 0.5s (96f -> 108f)."}, {"n": 4, "id": "s05r", "act": "Opening & Shop", "label": "Players react inside the lighter, daytime shop to Logan yelling", "sf": 369, "ef": 417, "dur": 2.04, "lk": false, "v11": 5, "chg": "Extended 0.5s (37f -> 49f) to show the guys jump; trimmed before the held floating tail."}, {"n": 5, "id": "s06c", "act": "Opening & Shop", "label": "Florida coast daytime: the team jumps over alligators on the beach — LeBron's red cape flip transition", "sf": 418, "ef": 491, "dur": 3.08, "lk": false, "v11": 6, "chg": "Trimmed to end when LeBron's red cape fully covers the lens (87f -> 74f); the landing is no longer shown."}, {"n": 6, "id": "antwoods", "act": "Ant-Man", "label": "Regular Ant-Man (Timberwolves jersey, normal arms) runs through the woods", "sf": 492, "ef": 587, "dur": 4.0, "lk": true, "v11": 7}, {"n": 7, "id": "s08", "act": "Ant-Man", "label": "Ant vs forest dragon aftermath — Ant roaring on the ground (moved up from v10 #12, unchanged)", "sf": 588, "ef": 659, "dur": 3.0, "lk": true, "v11": 8}, {"n": 8, "id": "wolf_dragon", "act": "Dirk", "label": "Wolf-form Ant-Man (EDWARDS on the back of the jersey) runs toward the forest dragon (dragon intro)", "sf": 660, "ef": 755, "dur": 4.0, "lk": false, "v11": 9, "chg": "Re-generated with the same style; back of the wolf's jersey now reads EDWARDS."}, {"n": 9, "id": "s15", "act": "Ant-Man", "label": "Wolf-Ant vs the forest dragon", "sf": 756, "ef": 875, "dur": 5.0, "lk": true, "v11": 10}, {"n": 10, "id": "s16", "act": "Ant-Man", "label": "Wolf charge through the forest, Ant-Man back in Wolves jersey", "sf": 876, "ef": 995, "dur": 5.0, "lk": true, "v11": 11}, {"n": 11, "id": "ant03", "act": "Ant-Man", "label": "Wolf-form Ant-Man opens the small chest under the dragon and draws the gold card", "sf": 996, "ef": 1112, "dur": 4.88, "lk": false, "v11": 12, "chg": "Re-generated to match the wolf, setting and animation style Aaron liked."}, {"n": 12, "id": "card_ant", "act": "Ant-Man", "label": "Ant-Man player card reveal — チェスト・レリック解放", "sf": 1113, "ef": 1208, "dur": 4.0, "lk": true, "v11": 13}, {"n": 13, "id": "w04", "act": "Wemby", "label": "Wemby runs into the western city in his Spurs jersey, then morphs into the sheriff - boots, jacket, hat and guns, Spurs jersey under the jacket", "sf": 1209, "ef": 1407, "dur": 8.29, "lk": false, "v11": 14, "chg": "Re-generated and extended (117f -> 199f, ~8.3s): Wemby runs into the city, then transforms, ending with the Spurs jersey under the sheriff jacket."}, {"n": 14, "id": "w05", "act": "Wemby", "label": "Tiny sheriff Wemby faces the colossal, uninjured dragon in the burning city", "sf": 1408, "ef": 1494, "dur": 3.62, "lk": false, "v11": 15, "chg": "Re-generated: tiny sheriff Wemby vs a colossal, uninjured dragon in the burning city."}, {"n": 15, "id": "w06", "act": "Wemby", "label": "Sheriff Wemby (Spurs jersey under the jacket) shoots; the bullet hits the flying dragon", "sf": 1495, "ef": 1611, "dur": 4.88, "lk": false, "v11": 16, "chg": "Re-generated so Wemby wears the Spurs jersey under the sheriff jacket while shooting the flying dragon."}, {"n": 16, "id": "w07", "act": "Wemby", "label": "Small sheriff Wemby leaps over the colossal, battle-injured, fire-breathing dragon", "sf": 1612, "ef": 1730, "dur": 4.96, "lk": false, "v11": 17, "chg": "Re-generated: small Wemby leaping over the colossal, battle-injured, fire-breathing dragon."}, {"n": 17, "id": "w08", "act": "Wemby", "label": "Slain, still dragon; Wemby pulls a small trading-card-sized gold card", "sf": 1731, "ef": 1827, "dur": 4.04, "lk": true, "v11": 18}, {"n": 18, "id": "card_wemby", "act": "Wemby", "label": "Wemby player card reveal — チェスト・レリック解放", "sf": 1828, "ef": 1926, "dur": 4.12, "lk": true, "v11": 19}, {"n": 19, "id": "s22", "act": "Dirk", "label": "Dirk in the snow, holding staffs", "sf": 1927, "ef": 2010, "dur": 3.5, "lk": true, "v11": 20}, {"n": 20, "id": "s23", "act": "Tatum", "label": "Tatum walks the lantern-lit street in Celtics jersey", "sf": 2011, "ef": 2118, "dur": 4.5, "lk": true, "v11": 21}, {"n": 21, "id": "s24", "act": "Dirk", "label": "Smaller Dirk on the ice ledge casts a big ice wall against the dragon", "sf": 2119, "ef": 2232, "dur": 4.75, "lk": true, "v11": 22}, {"n": 22, "id": "s25", "act": "Dirk", "label": "Dirk close-up with the glowing chest relic", "sf": 2233, "ef": 2353, "dur": 5.04, "lk": true, "v11": 23}, {"n": 23, "id": "dirk_spear", "act": "Dirk", "label": "Dirk in the Mavericks jersey and dark wizard cape hurls an ice spear at the dragon in the snowy canyon", "sf": 2354, "ef": 2425, "dur": 3.0, "lk": false, "v11": 24, "chg": "Re-generated: Dirk in the Mavericks jersey with the dark wizard cape, same dragon and snowy canyon as the earlier Dirk shot."}, {"n": 24, "id": "s27", "act": "Dirk", "label": "Dirk chest relic pull", "sf": 2426, "ef": 2485, "dur": 2.5, "lk": true, "v11": 25}, {"n": 25, "id": "card_dirk", "act": "Dirk", "label": "Dirk player card reveal — チェスト・レリック解放", "sf": 2486, "ef": 2557, "dur": 3.0, "lk": true, "v11": 26}, {"n": 26, "id": "s26a", "act": "Tatum", "label": "Tatum wind-up in the bamboo forest", "sf": 2558, "ef": 2623, "dur": 2.75, "lk": true, "v11": 27}, {"n": 27, "id": "s26b", "act": "Tatum", "label": "Tatum blasts the dragon in the bamboo forest", "sf": 2624, "ef": 2744, "dur": 5.04, "lk": true, "v11": 28}, {"n": 28, "id": "s29", "act": "Tatum", "label": "Tatum chest relic pull", "sf": 2745, "ef": 2804, "dur": 2.5, "lk": true, "v11": 29}, {"n": 29, "id": "card_tatum", "act": "Tatum", "label": "Tatum player card reveal — チェスト・レリック解放", "sf": 2805, "ef": 2880, "dur": 3.17, "lk": true, "v11": 30}, {"n": 30, "id": "heli", "act": "LeBron", "label": "Small charcoal Fanatics helicopter flies over the volcano — hand-drawn cel style", "sf": 2881, "ef": 2983, "dur": 4.29, "lk": true, "v11": 31}, {"n": 31, "id": "l02", "act": "LeBron", "label": "LeBron and Bronny at the helicopter landing — \"Enjoy the G-League\" caption", "sf": 2984, "ef": 3065, "dur": 3.42, "lk": true, "v11": 32}, {"n": 32, "id": "b03", "act": "LeBron", "label": "King LeBron transformation", "sf": 3066, "ef": 3186, "dur": 5.04, "lk": true, "v11": 33}, {"n": 33, "id": "b04", "act": "LeBron", "label": "King LeBron faces the dragon", "sf": 3187, "ef": 3290, "dur": 4.33, "lk": true, "v11": 34}, {"n": 34, "id": "b05a", "act": "LeBron", "label": "King LeBron fights the dragon", "sf": 3291, "ef": 3373, "dur": 3.46, "lk": true, "v11": 35}, {"n": 35, "id": "sc12", "act": "LeBron", "label": "King LeBron leaps into the dragon strike over the volcano", "sf": 3374, "ef": 3493, "dur": 5.0, "lk": true, "v11": 36}, {"n": 36, "id": "strike", "act": "LeBron", "label": "LeBron strike, softened to the 90s cel grade", "sf": 3494, "ef": 3614, "dur": 5.04, "lk": true, "v11": 37}, {"n": 37, "id": "b06t", "act": "LeBron", "label": "LeBron aftermath — kneeling over the chest", "sf": 3615, "ef": 3653, "dur": 1.62, "lk": true, "v11": 38}, {"n": 38, "id": "b07a", "act": "LeBron", "label": "LeBron chest relic pull", "sf": 3654, "ef": 3691, "dur": 1.58, "lk": true, "v11": 39}, {"n": 39, "id": "card_lebron", "act": "LeBron", "label": "LeBron player card reveal — チェスト・レリック解放", "sf": 3692, "ef": 3751, "dur": 2.5, "lk": true, "v11": 40}, {"n": 40, "id": "five", "act": "Finale", "label": "5-panel return — each hero in his own panel", "sf": 3752, "ef": 3872, "dur": 5.04, "lk": true, "v11": 41}, {"n": 41, "id": "cards", "act": "Finale", "label": "The guys gather inside the bright shop and combine the cards - beam of light bursts through the ceiling, glowing box descends", "sf": 3873, "ef": 3990, "dur": 4.92, "lk": false, "v11": 42, "chg": "Re-generated: the guys gather inside the bright shop, combine the cards, a beam bursts up through the ceiling and a glowing box descends."}, {"n": 42, "id": "box", "act": "Finale", "label": "Suncoast Sports box catch and celebration — Logan in his Naruto costume and the 5 heroes (updated interior)", "sf": 3991, "ef": 4108, "dur": 4.92, "lk": true, "v11": 43}, {"n": 43, "id": "endcard", "act": "Finale", "label": "Japanese end card — big yellow \"Jan 7th 2027\", サンコースト・スポーツ", "sf": 4109, "ef": 4223, "dur": 4.79, "lk": true, "v11": 44}];
+const KEY = "suncoast_v12_review_v1";
+const STATUSES = [["unreviewed","Unreviewed"],["locked","LOCKED"],["edit","Needs Edit"]];
+const pad = n => String(n).padStart(2,"0");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+const st = n => state[n] || (state[n] = {status: (SHOTS.find(s => s.n === n) || {}).lk ? "locked" : "unreviewed", note:""});
+let storageOK = true;
+try { localStorage.setItem(KEY+":probe","1"); localStorage.removeItem(KEY+":probe"); } catch(e) { storageOK = false; }
+
+const savedEl = document.getElementById("saved");
+let savedTimer = null;
+function persist(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    savedEl.classList.remove("err");
+    savedEl.textContent = "Saved ✓ " + new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+  } catch(e) {
+    savedEl.classList.add("err");
+    savedEl.textContent = "NOT saved — use Download Notes";
+  }
+  clearTimeout(savedTimer);
+}
+if (!storageOK){ savedEl.classList.add("err"); savedEl.textContent = "Browser storage unavailable — use Download Notes"; }
+else if (Object.keys(state).length){ savedEl.textContent = "Saved ✓ (restored your earlier review)"; }
+
+// Build rows
+const tbody = document.getElementById("rows");
+for (const s of SHOTS){
+  const nn = pad(s.n);
+  const tr = document.createElement("tr");
+  tr.dataset.shot = s.n; tr.dataset.act = s.act;
+  tr.innerHTML = `
+    <td class="c-frame"><figure><img src="thumbs/start_${nn}.jpg" decoding="async" width="160" height="282" alt="Shot #${nn} start frame ${s.sf}" data-full="1"><figcaption>Frame ${s.sf}</figcaption></figure></td>
+    <td class="c-frame"><figure><img src="thumbs/end_${nn}.jpg" decoding="async" width="160" height="282" alt="Shot #${nn} end frame ${s.ef}" data-full="1"><figcaption>Frame ${s.ef}</figcaption></figure></td>
+    <td class="c-desc">
+      <div><span class="shotno">#${nn}</span><span class="badge">${esc(s.act)}</span><span class="slot">${esc(s.id)}</span>${s.lk ? '<span class="badge lk10">Locked from v11</span>' : '<span class="badge ed12">Edited in v12</span>'}<span class="slot">&nbsp;· v11 #${pad(s.v11)}</span></div>
+      ${s.chg ? '<div class="chg">Change: ' + esc(s.chg) + '</div>' : ''}
+      <div class="dlabel">${esc(s.label)}</div>
+      <div class="meta">frames ${s.sf}–${s.ef} · ${Number(s.dur).toFixed(1)}s</div>
+      <button class="play" data-play="${nn}">▶ Play silent clip</button>
+      <div class="vidbox" id="vid-${nn}"></div>
+    </td>
+    <td class="c-status"><div class="status">${STATUSES.map(([v,l]) => `<button data-status="${v}" data-v="${v}">${l}</button>`).join("")}</div></td>
+    <td class="c-notes"><textarea class="note" placeholder="Notes for shot #${nn}…" spellcheck="true"></textarea></td>`;
+  tbody.appendChild(tr);
+  const cur = st(s.n);
+  tr.querySelector("textarea.note").value = cur.note || "";
+  paintStatus(tr, cur.status || "unreviewed");
+}
+
+function paintStatus(tr, v){
+  tr.classList.remove("s-locked","s-edit");
+  if (v === "locked") tr.classList.add("s-locked");
+  if (v === "edit") tr.classList.add("s-edit");
+  tr.querySelectorAll(".status button").forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  tr.dataset.status = v;
+}
+
+function counts(){
+  let l=0,e=0,u=0;
+  for (const s of SHOTS){ const v = st(s.n).status || "unreviewed"; if (v==="locked") l++; else if (v==="edit") e++; else u++; }
+  document.getElementById("cTotal").textContent = SHOTS.length;
+  document.getElementById("cLocked").textContent = l;
+  document.getElementById("cEdit").textContent = e;
+  document.getElementById("cUnrev").textContent = u;
+}
+
+// Filters
+let fStatus = "all", fAct = "all";
+const acts = [];
+for (const s of SHOTS) if (!acts.includes(s.act)) acts.push(s.act);
+const actBox = document.getElementById("actFilters");
+[["all","All Acts"], ...acts.map(a => [a,a])].forEach(([v,l]) => { const b = document.createElement("button"); b.className = "chip" + (v==="all" ? " on" : ""); b.dataset.f = v; b.textContent = l; actBox.appendChild(b); });
+function applyFilters(){
+  let shown = 0;
+  tbody.querySelectorAll("tr").forEach(tr => {
+    const okS = fStatus === "all" || tr.dataset.status === fStatus;
+    const okA = fAct === "all" || tr.dataset.act === fAct;
+    tr.classList.toggle("hidden", !(okS && okA));
+    if (okS && okA) shown++;
+  });
+  document.getElementById("empty").hidden = shown > 0;
+}
+document.getElementById("statusFilters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fStatus = b.dataset.f; document.querySelectorAll("#statusFilters .chip").forEach(x => x.classList.toggle("on", x===b)); applyFilters(); });
+actBox.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fAct = b.dataset.f; actBox.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x===b)); applyFilters(); });
+
+// Row interactions
+tbody.addEventListener("click", e => {
+  const tr = e.target.closest("tr"); if (!tr) return;
+  const n = +tr.dataset.shot, nn = pad(n);
+  const sb = e.target.closest("button[data-status]");
+  if (sb){ st(n).status = sb.dataset.status; paintStatus(tr, sb.dataset.status); counts(); persist(); applyFilters(); return; }
+  const pb = e.target.closest("button[data-play]");
+  if (pb){
+    const box = document.getElementById("vid-" + nn);
+    if (!box.classList.contains("open")){
+      if (!box.querySelector("video")){
+        box.innerHTML = `<video src="shots/shot_${nn}.mp4" poster="thumbs/start_${nn}.jpg" controls autoplay loop muted playsinline preload="metadata"></video><br><button class="hide">Hide clip</button>`;
+      }
+      box.classList.add("open");
+      const v = box.querySelector("video"); v.play().catch(()=>{});
+      pb.textContent = "▶ Clip open";
+    } else { box.scrollIntoView({block:"nearest", behavior:"smooth"}); }
+    return;
+  }
+  const hb = e.target.closest(".vidbox .hide");
+  if (hb){
+    const box = hb.closest(".vidbox"); const v = box.querySelector("video");
+    if (v){ v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+    box.innerHTML = ""; box.classList.remove("open");
+    tr.querySelector("button[data-play]").textContent = "▶ Play silent clip";
+    return;
+  }
+  const img = e.target.closest("img[data-full]");
+  if (img){ const lb = document.getElementById("lightbox"); lb.querySelector("img").src = img.src; lb.classList.add("open"); }
+});
+document.getElementById("lightbox").addEventListener("click", e => e.currentTarget.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open"); });
+
+let noteTimer = null;
+tbody.addEventListener("input", e => {
+  const ta = e.target.closest("textarea.note"); if (!ta) return;
+  const tr = ta.closest("tr"); st(+tr.dataset.shot).note = ta.value;
+  savedEl.textContent = "Saving…";
+  clearTimeout(noteTimer); noteTimer = setTimeout(persist, 250);
+});
+tbody.addEventListener("change", e => { if (e.target.closest("textarea.note")) persist(); });
+window.addEventListener("beforeunload", () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} });
+window.addEventListener("pagehide", () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} });
+
+// Export
+function buildList(){
+  const edits = SHOTS.filter(s => st(s.n).status === "edit");
+  const locked = SHOTS.filter(s => st(s.n).status === "locked");
+  const unrev = SHOTS.filter(s => (st(s.n).status || "unreviewed") === "unreviewed");
+  const L = [];
+  L.push("Suncoast Sports Arctic Hero's Journey v12 — Shot Review");
+  L.push(`Locked: ${locked.length} · Needs Edit: ${edits.length} · Unreviewed: ${unrev.length} · Total: ${SHOTS.length}`);
+  L.push("");
+  L.push(`## Needs Edit (${edits.length})`);
+  if (!edits.length) L.push("(none)");
+  for (const s of edits){
+    const note = (st(s.n).note || "").trim();
+    L.push(`- Shot #${pad(s.n)} (${s.id}, ${s.act}) — frames ${s.sf}–${s.ef}: ${s.label}`);
+    L.push(`  - Note: ${note ? note.replace(/\n/g, "\n    ") : "(no note)"}`);
+  }
+  L.push("");
+  L.push(`## Locked (${locked.length})`);
+  L.push(locked.length ? locked.map(s => "#" + pad(s.n)).join(", ") : "(none)");
+  const notedOther = SHOTS.filter(s => st(s.n).status !== "edit" && (st(s.n).note || "").trim());
+  if (notedOther.length){
+    L.push("");
+    L.push(`## Notes on shots not marked Needs Edit (${notedOther.length})`);
+    for (const s of notedOther) L.push(`- Shot #${pad(s.n)} [${st(s.n).status === "locked" ? "LOCKED" : "Unreviewed"}] frames ${s.sf}–${s.ef}: ${st(s.n).note.trim().replace(/\n/g, "\n    ")}`);
+  }
+  if (unrev.length){ L.push(""); L.push(`## Unreviewed (${unrev.length})`); L.push(unrev.map(s => "#" + pad(s.n)).join(", ")); }
+  return L.join("\n");
+}
+function showFallback(text){ const f = document.getElementById("fallback"); f.hidden = false; const t = document.getElementById("fallbackText"); t.value = text; t.focus(); t.select(); setTopH(); }
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const text = buildList();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch(e) {
+    try { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch(_){}
+  }
+  showFallback(text);
+  const b = document.getElementById("copyBtn"); b.textContent = ok ? "Copied ✓" : "Copy from the box below";
+  setTimeout(() => b.textContent = "Copy Fix List", 2500);
+});
+document.getElementById("dlBtn").addEventListener("click", () => {
+  const lines = [buildList(), "", "## Full shot-by-shot log", ""];
+  for (const s of SHOTS){ const c = st(s.n); const v = c.status === "locked" ? "LOCKED" : c.status === "edit" ? "Needs Edit" : "Unreviewed"; lines.push(`#${pad(s.n)} | ${s.id} | ${s.act} | frames ${s.sf}–${s.ef} | ${v} | ${(c.note||"").replace(/\n/g," / ")}`); }
+  const blob = new Blob([lines.join("\n") + "\n"], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a"); const d = new Date(); const stamp = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+  a.href = URL.createObjectURL(blob); a.download = `suncoast-v12-review-notes-${stamp}.txt`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+
+// Keep table header stuck below the sticky toolbar
+function setTopH(){ document.documentElement.style.setProperty("--topH", document.getElementById("top").offsetHeight + "px"); }
+setTopH(); window.addEventListener("resize", setTopH);
+if (window.ResizeObserver) new ResizeObserver(setTopH).observe(document.getElementById("top"));
+counts(); applyFilters();
+</script>
+</body>
+</html>
